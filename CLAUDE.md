@@ -30,6 +30,7 @@ src/
     songs/*.md       one file per song
 public/media/        .wav/.mp3/images, referenced as /media/<name>
 deploy.sh            commit + push to main (aliased `depaeio`)
+sync-writings.mjs    copy + validate writings from the vault (aliased `sync-writings`)
 ```
 
 ## Adding content
@@ -46,6 +47,11 @@ audio: /media/song.mp3        # songs only, optional
 body markdown — the writing itself, or the song's blurb (optional).
 images: ![caption](/media/figure.svg)
 ```
+
+Writings are authored in `~/xin/50-aeio/writings`; edit them there, because
+`sync-writings` overwrites the copies in `src/content/writings/`. Filenames
+become slugs (`testing this.md` → `/writings/testing-this`), except that a title
+already on the site keeps its existing filename and URL.
 
 Media lives in `public/media/` and is referenced by `/media/<name>`; the base
 path is rewritten automatically for GitHub Pages, so always author it as
