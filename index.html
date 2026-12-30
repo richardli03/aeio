@@ -10,32 +10,14 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&display=swap"
     />
-    <!-- privacy-friendly pageview counts; dashboard at aeio.goatcounter.com -->
+    <!-- privacy-friendly counts; dashboard at aeio.goatcounter.com.
+         no_onload because src/lib/analytics.js sends every hit. -->
     <script
       data-goatcounter="https://aeio.goatcounter.com/count"
+      data-goatcounter-settings='{"no_onload": true}'
       async
       src="//gc.zgo.at/count.js"
     ></script>
-    <!-- SPA deep-link decode (pairs with public/404.html) for GitHub Pages -->
-    <script>
-      (function () {
-        var l = window.location
-        if (l.search[1] === '/') {
-          var decoded = l.search
-            .slice(1)
-            .split('&')
-            .map(function (s) {
-              return s.replace(/~and~/g, '&')
-            })
-            .join('?')
-          window.history.replaceState(
-            null,
-            null,
-            l.pathname.slice(0, -1) + decoded + l.hash
-          )
-        }
-      })()
-    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Routes,
   Route,
@@ -9,6 +9,7 @@ import {
   useLocation,
   useParams,
 } from 'react-router-dom'
+import { countEvent, usePageviews } from './lib/analytics'
 import { collections, findEntry } from './lib/content'
 
 const HEADLINE = 'richard is aeio'
@@ -126,7 +127,14 @@ function EntryPage() {
       {item.date && <p className="entry-date">{item.date}</p>}
 
       {item.audio && (
-        <audio className="player" controls preload="none" src={item.audio} />
+        <audio
+          className="player"
+          controls
+          preload="none"
+          src={item.audio}
+          onPlay={() => countEvent('play', item)}
+          onEnded={() => countEvent('finish', item)}
+        />
       )}
 
       {item.html ? (
@@ -138,20 +146,10 @@ function EntryPage() {
   )
 }
 
-// count.js auto-counts the first load; this counts client-side route changes
-// after it. Skip the first run so the landing pageview isn't double-counted.
-function usePageviews() {
-  const location = useLocation()
-  const first = useRef(true)
-  useEffect(() => {
-    if (first.current) {
-      first.current = false
-      return
-    }
-    window.goatcounter?.count?.({
-      path: location.pathname + location.search + location.hash,
-    })
-  }, [location])
+// Keeps the query string: goatcounter reads ?ref= and ?utm_source= from the url.
+function Home() {
+  const { search } = useLocation()
+  return <Navigate to={{ pathname: `/${SECTIONS[0]}`, search }} replace />
 }
 
 export default function App() {
@@ -159,7 +157,7 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<Navigate to={`/${SECTIONS[0]}`} replace />} />
+        <Route index element={<Home />} />
         <Route path=":section" element={<IndexPage />} />
         <Route path=":section/:slug" element={<EntryPage />} />
       </Route>

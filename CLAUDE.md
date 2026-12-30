@@ -25,6 +25,7 @@ src/
   main.jsx           router root (basename = Vite base)
   index.css          the whole typewriter look
   lib/content.js     globs the markdown, parses frontmatter, renders with marked
+  lib/analytics.js   goatcounter pageviews, song play/finish events, tab titles
   content/
     writings/*.md    one file per writing
     songs/*.md       one file per song
@@ -64,7 +65,10 @@ for no web benefit and bloats git history permanently. Keep wav masters off-repo
 
 `depaeio ["message"]` (alias for `deploy.sh`) commits everything and pushes to
 `main`; GitHub Actions does the build and publish. A bare `depaeio` uses a
-timestamped default message. One-time setup: repo **Settings → Pages → Source =
+timestamped default message. The build copies `index.html` to
+`404.html`, which is how GitHub Pages serves deep links like `/writings/slug`
+without a redirect that would hide where the visitor came from. One-time setup:
+repo **Settings → Pages → Source =
 GitHub Actions**.
 
 ## Conventions
