@@ -14,7 +14,7 @@ designed."
 - **Two sections:** `writings` (markdown essays/notes) and `songs` (a markdown
   blurb plus an embedded audio file). A nav row under the masthead switches
   between them; `writings` is the default.
-- **Hosting:** GitHub Pages at https://richardli03.github.io/aeio/ , built and
+- **Hosting:** GitHub Pages at https://aeiomusic.com/ (DNS on Porkbun), built and
   published by `.github/workflows/deploy.yml` on every push to `main`.
 
 ## Layout

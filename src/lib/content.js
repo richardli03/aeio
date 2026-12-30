@@ -22,10 +22,10 @@ import { marked } from 'marked'
 
 marked.setOptions({ breaks: false, gfm: true })
 
-// Base path the site is served from: '/' in dev, '/<repo>/' on GitHub Pages
-// (injected at build via `vite build --base`). Media is authored as
-// /media/... — rewrite it to sit under the base so it resolves either way.
-const BASE = import.meta.env.BASE_URL.replace(/\/$/, '') // '' or '/<repo>'
+// Base path the site is served from: '/' unless a build passes `--base`. Media
+// is authored as /media/... — rewrite it to sit under the base so it resolves
+// either way.
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '') // '' or '/<base>'
 
 function withBase(url) {
   return url && url.startsWith('/') ? BASE + url : url

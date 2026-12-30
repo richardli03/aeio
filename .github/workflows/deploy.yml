@@ -24,8 +24,8 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      # base must match the repo path: https://<user>.github.io/<repo>/
-      - run: npm run build -- --base=/${{ github.event.repository.name }}/
+      # the custom domain serves from the root, so vite's default base ('/') is right
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

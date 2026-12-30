@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Deploy aeio: commit + push to main. GitHub Actions builds and publishes
-# to https://richardli03.github.io/aeio/
+# to https://aeiomusic.com/
 #
 # Usage:  depaeio ["commit message"]
 set -euo pipefail
@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 REPO_URL="https://github.com/richardli03/aeio"
-LIVE_URL="https://richardli03.github.io/aeio/"
+LIVE_URL="https://aeiomusic.com/"
 # Default message is a valid Conventional Commit (see CLAUDE.md). Pass your own
 # as the first arg, also in Conventional Commits form, e.g.
 #   depaeio 'feat(songs): add best of me'
