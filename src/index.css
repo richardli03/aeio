@@ -1,18 +1,44 @@
 :root {
+  color-scheme: light;
   /* Paper + ink. Restrained on purpose. */
   --paper: #f4f1ea;
   --ink: #1a1813;
   --ink-soft: #6b6559;
   --rule: #cfc8ba;
-  --mono: 'Courier New', 'Courier Prime', 'Courier', ui-monospace, monospace;
+  --grain: #00000005;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  /* pale: fills and highlights only. too little contrast for text on paper */
+  --sky-pale: #8fd9fb;
+  --coral-pale: #f9b79a;
+  --lilac-pale: #c9b8f0;
+  --sage-pale: #a9ddb8;
+  --butter-pale: #f3d98b;
+  --hl: #8fd9fb;
+
+  /* deep: colored text and line accents */
+  --sky: #0a78ad;
+  --coral: #c0532a;
+  --lilac: #6a4fb0;
+  --sage: #2f8a55;
+  --butter: #9a7410;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
+    color-scheme: dark;
     --paper: #14130f;
     --ink: #e7e2d4;
     --ink-soft: #8a8475;
     --rule: #39342a;
+    --grain: #ffffff06;
+    --hl: #8fd9fb4d;
+
+    --sky: #3eaadc;
+    --coral: #e07c50;
+    --lilac: #a48ae6;
+    --sage: #4cb072;
+    --butter: #d9b44a;
   }
 }
 
@@ -27,7 +53,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--mono);
-  background-image: radial-gradient(rgba(0, 0, 0, 0.018) 1px, transparent 1px);
+  background-image: radial-gradient(var(--grain) 1px, transparent 1px);
   background-size: 3px 3px;
 }
 
@@ -119,6 +145,10 @@ body {
 
 .nav-item.active {
   color: var(--ink);
+  background: var(--hl);
+  padding: 2px 4px;
+  margin: 0 -4px;
+  border-bottom-color: transparent;
 }
 
 .rule {
@@ -271,6 +301,19 @@ body {
   text-underline-offset: 3px;
 }
 
+.prose a:hover {
+  text-decoration-color: var(--sky);
+}
+
+.prose mark {
+  background: var(--hl);
+  color: inherit;
+  padding: 0 2px;
+  margin: 0 -2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 .prose img {
   display: block;
   max-width: 100%;
@@ -296,6 +339,7 @@ body {
 }
 
 .prose code {
+  font-family: var(--mono);
   background: rgba(127, 127, 127, 0.12);
   padding: 1px 4px;
 }
